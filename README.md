@@ -30,10 +30,3 @@ To run or build this software on Linux or BSD, you need to install **Qt 5.15** (
 ### Windows
 If you are building from source on Windows, download **Qt 5.15.2** (`win64_msvc2019_64` with `qtwebengine`) and add its `bin` folder to your system `PATH` (pre-built `.exe` releases include the required libraries).
 
-## Build & Run from Source
-
-```bash
-git clone https://github.com
-cd CSBrower
-dotnet run
-```
