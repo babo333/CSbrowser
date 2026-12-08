@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Pachetul principal Qml.Net + fix-ul de securitate JSON -->
+    <PackageReference Include="Qml.Net" Version="0.11.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!-- 1. Pachetul binar DOAR pentru Windows -->
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <PackageReference Include="Qml.Net.WindowsBinaries" Version="0.11.0" />
+  </ItemGroup>
+
+  <!-- 2. Pachetul binar DOAR pentru Linux și FreeBSD -->
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Linux')) Or $([MSBuild]::IsOSPlatform('FreeBSD'))">
+    <PackageReference Include="Qml.Net.LinuxBinaries" Version="0.11.0" />
+  </ItemGroup>
+
+  <!-- Copiază automat fișierele tale HTML/QML/PNG lângă executabil la compilare -->
+  <ItemGroup>
+    <None Update="main.qml" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="home.html" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="logo.png" CopyToOutputDirectory="PreserveNewest" Condition="Exists('logo.png')" />
+    <None Update="babo logo.png" CopyToOutputDirectory="PreserveNewest" Condition="Exists('babo logo.png')" />
+  </ItemGroup>
+</Project>
